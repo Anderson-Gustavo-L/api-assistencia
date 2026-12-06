@@ -2,27 +2,31 @@
 
 API de ordens de serviço da assistência técnica, feita com Express, TypeScript e MongoDB.
 
-## Rodar no computador
+## API publicada
 
-1. Execute `npm ci`.
-2. Copie `.env.example` para `.env` e configure `MONGODB_URI` para seu banco.
-3. Execute `npm start`. A listagem fica em `http://localhost:3000/ordens`.
-
-O servidor usa a porta definida em `PORT`, com 3000 como padrão.
-
-## Publicar no Render
-
-Crie um serviço do tipo **Web Service** a partir deste repositório. Na configuração, use `npm install` como comando de build e `node --import tsx src/server.ts` como comando de start, conforme o slide. Defina `MONGODB_URI` nas variáveis do serviço com a conexão ao MongoDB. O Render fornece `PORT`.
-
-Confirme que o endereço HTTPS do serviço responde em `/ordens`. O app usa esse endereço seguido de `/ordens` na constante `API_URL`.
+[Consultar ordens no Render](https://api-assistencia-5gq2.onrender.com/ordens)
 
 ## Rotas
 
-| Método | Caminho | Operação | Sucesso |
+| Método | Caminho | Para que serve | Resposta de sucesso |
 |---|---|---|---|
-| GET | `/` | Verificar o servidor | 200 |
-| GET | `/ordens` | Listar ordens | 200 |
-| GET | `/ordens/:id` | Consultar ordem | 200 |
-| POST | `/ordens` | Cadastrar ordem | 201 |
-| PUT | `/ordens/:id` | Atualizar ordem | 200 |
-| DELETE | `/ordens/:id` | Excluir ordem | 204 |
+| GET | `/` | Verificar se a API está no ar | `200` — mensagem em texto |
+| GET | `/ordens` | Listar as ordens | `200` — lista em JSON |
+| GET | `/ordens/:id` | Consultar uma ordem | `200` — ordem em JSON |
+| POST | `/ordens` | Cadastrar uma ordem | `201` — ordem criada |
+| PUT | `/ordens/:id` | Alterar dados ou mudar o status de uma ordem | `200` — ordem atualizada |
+| DELETE | `/ordens/:id` | Excluir uma ordem | `204` — sem corpo |
+
+Use o `_id` retornado pela API no lugar de `:id`. Nas requisições POST e PUT, envie o corpo em JSON com o cabeçalho `Content-Type: application/json`.
+
+## Rodar no computador
+
+1. Execute `npm ci`.
+2. Copie `.env.example` para `.env` e configure `MONGODB_URI` com a conexão do seu banco.
+3. Execute `npm start` e abra `http://localhost:3000/ordens`.
+
+O servidor usa a variável `PORT`, com 3000 como porta padrão.
+
+## Configuração no Render
+
+O serviço publicado usa `npm ci` no build e `npm run start` na inicialização. A variável `MONGODB_URI` fica na configuração do serviço. O Render fornece a variável `PORT`.
